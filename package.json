@@ -1,0 +1,24 @@
+{
+  "name": "aluguel-carros",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@types/prompt-sync": "^4.2.3",
+    "dotenv": "^18.0.10",
+    "node-pg-migrate": "^9.0.0",
+    "pg": "^8.23.1",
+    "prompt-sync": "^4.2.0",
+    "typescript": "^7.0.2"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1"
+  }
+}
