@@ -1,3 +1,3 @@
-import { helloWorld } from "./db/connection";
+import { runMigrations } from "./db/connection";
 
-helloWorld();
+runMigrations();
