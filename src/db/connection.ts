@@ -1,6 +1,5 @@
 import { Pool } from 'pg';
 require('dotenv').config();
-import { runner } from 'node-pg-migrate';
 
 const pool = new Pool({
     user: process.env.DB_USER,
@@ -11,21 +10,4 @@ const pool = new Pool({
 });
 
 
-async function runMigrations(): Promise<void> {
-    const client = await pool.connect();
-    try {
-        await runner({
-            dbClient: client,
-            dir: 'migrations',
-            direction: 'up',
-            migrationsTable: 'pgmigrations'
-        })
-        console.log('Migrations executadas com sucesso!');
-    } catch (error) {
-        console.error('Erro ao rodar migrations: ', error);
-    } finally {
-        await client.end();
-    }
-}
-
-export { runMigrations };
+export { pool };
