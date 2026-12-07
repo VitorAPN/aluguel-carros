@@ -19,5 +19,6 @@ import { PoolClient } from "pg";
 
 async function mainMenu(client: PoolClient) {
     const userMenu = new UserMenu(prompt, client);
+    // const vehicleMenu = new VehicleMenu(prompt, client);
     await userMenu.executar();
 }
