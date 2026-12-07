@@ -1,48 +1,23 @@
 import { Prompt } from "prompt-sync";
 import UserController from "../controllers/UserController";
 import { PoolClient } from "pg";
+import Menu from "./Menu";
 
-type MenuAction = () => Promise<void> | void;
-
-type MenuItem = {
-    label: string;
-    action: MenuAction;
-}
-
-export default class UserMenu {
-    private itens: Record<string, MenuItem>;
+export default class UserMenu extends Menu {
     private userController: UserController;
     private usuarioLogado: { id: number, perfil: string } | undefined;
 
-    constructor(private prompt: Prompt, client: PoolClient) {
-        this.userController = new UserController(client);
-        this.itens = {
+    constructor(prompt: Prompt, client: PoolClient) {
+        const itens = {
             "0": { label: "Sair para o menu principal", action: () => { console.log("Você escolheu sair"); } },
             "1": { label: "Logar no sistema", action: () => this.login() },
             "2": { label: "Logout do sistema", action: () => this.logout() },
             "3": { label: "Ver se estou logado", action: () => { this.estouLogado() } },
             "4": { label: "Cadastrar usuário", action: () => this.cadastrarUsuario() }
         }
+        super(prompt, itens, "Menu do Usuário")
         this.usuarioLogado = undefined;
-    }
-
-    async executar(): Promise<void> {
-        let escolha: string;
-        do {
-            console.log("=== Menu do Usuário ===")
-            for (const [key, item] of Object.entries(this.itens)) {
-                console.log(`${key} - ${item.label}`)
-            }
-            escolha = this.prompt("Escolha uma opção: ").trim();
-            const itemSelecionado = this.itens[escolha];
-
-            if (!itemSelecionado) {
-                console.log("Opção inválida");
-                continue;
-            }
-            await itemSelecionado.action();
-        } while (escolha !== "0")
-        return
+        this.userController = new UserController(client);
     }
 
     private async login() {

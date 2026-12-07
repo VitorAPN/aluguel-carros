@@ -7,10 +7,10 @@ type MenuItem = {
     action: MenuAction;
 }
 
-export default class UserMenu {
-    private itens: Record<string, MenuItem>;
+export default class Menu {
+    protected itens: Record<string, MenuItem>;
 
-    constructor(private prompt: Prompt, itens: Record<string, MenuItem>, readonly label: string) {
+    constructor(protected prompt: Prompt, itens: Record<string, MenuItem>, readonly label: string) {
         this.itens = itens
     }
 
