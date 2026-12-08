@@ -11,7 +11,10 @@ export default class Menu {
     protected itens: Record<string, MenuItem>;
 
     constructor(protected prompt: Prompt, itens: Record<string, MenuItem>, readonly label: string) {
-        this.itens = itens
+        this.itens = {
+            "0": { label: "Sair para o menu principal", action: () => { console.log("Você escolheu sair"); } },
+            ...itens
+        }
     }
 
     async executar(): Promise<void> {

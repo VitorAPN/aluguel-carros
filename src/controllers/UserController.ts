@@ -3,6 +3,7 @@ import { LoginRequest, CadastroRequest } from "../models/types/requests/UserRequ
 import UserService from "../services/UserService";
 import { PoolClient } from "pg";
 import { Response } from "../models/types/Response";
+import Format from "../helper/Format";
 
 export default class UserController {
     private userService: UserService;
@@ -12,39 +13,19 @@ export default class UserController {
     }
 
     async login(request: Record<string, unknown>): Promise<Response<LoginOutput>> {
-        if (typeof request.email !== 'string' || !request.email.trim()) {
-            throw new Error('Email inválido');
-        }
-
-        if (typeof request.senha !== 'string' || !request.senha.trim()) {
-            throw new Error('Senha inválido');
-        }
-
         const requestValidado: LoginRequest = {
-            email: request.email,
-            senha: request.senha
+            email: Format.text(request.email, 'email'),
+            senha: Format.text(request.senha, 'senha'),
         }
 
         return await this.userService.login(requestValidado);
     }
 
     async cadastrar(request: Record<string, unknown>) {
-        if (typeof request.email !== 'string' || !request.email.trim()) {
-            throw new Error('Email inválido');
-        }
-
-        if (typeof request.senha !== 'string' || !request.senha.trim()) {
-            throw new Error('Senha inválido');
-        }
-
-        if (typeof request.perfil !== 'string' || !request.perfil.trim()) {
-            throw new Error('Senha inválido');
-        }
-
         const requestValidado: CadastroRequest = {
-            email: request.email,
-            senha: request.senha,
-            perfil: request.perfil
+            email: Format.text(request.email, "email"),
+            senha: Format.text(request.senha, "senha"),
+            perfil: Format.text(request.perfil, "perfil")
         }
 
         return await this.userService.cadastrar(requestValidado);

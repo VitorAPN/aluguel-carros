@@ -9,7 +9,6 @@ export default class UserMenu extends Menu {
 
     constructor(prompt: Prompt, client: PoolClient) {
         const itens = {
-            "0": { label: "Sair para o menu principal", action: () => { console.log("Você escolheu sair"); } },
             "1": { label: "Logar no sistema", action: () => this.login() },
             "2": { label: "Logout do sistema", action: () => this.logout() },
             "3": { label: "Ver se estou logado", action: () => { this.estouLogado() } },
