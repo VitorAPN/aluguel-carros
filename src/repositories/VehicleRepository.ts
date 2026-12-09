@@ -5,22 +5,50 @@ import { VehicleDB } from "../models/types/database/VeiculoDB";
 export default class VehicleRepository {
     constructor(private readonly client: PoolClient) { }
 
-    async procurarPorPlaca(placa: string): Promise<Vehicle | undefined> {
+    async procurarPorPlaca(placaInput: string): Promise<Vehicle | undefined> {
+        console.log("placaInput:", placaInput);
+        let vehicleResult: QueryResult<VehicleDB> | undefined = undefined;
         try {
-            const vehicleResult: QueryResult<VehicleDB> =
+            vehicleResult =
                 await this.client.query<VehicleDB>(
-                    `SELECT * FROM users WHERE email ILIKE $1`,
-                    [placa]
+                    `SELECT * FROM vehicles WHERE placa LIKE $1`,
+                    [placaInput]
                 )
-            const vehicleRaw: VehicleDB | undefined = vehicleResult.rows[0];
-            if (!vehicleRaw) {
-                return undefined;
-            }
-            const user = new Vehicle();
-            return user;
-        } catch (error) {
-            console.error(error);
-            throw new Error('Erro ao conectar com o banco de dados');
+        } catch (err) {
+            console.log(err);
         }
+
+        if (!vehicleResult) return undefined
+
+        const vehicleRaw: VehicleDB | undefined = vehicleResult?.rows[0];
+
+        console.log("vehicleRaw", vehicleRaw);
+        if (!vehicleRaw) {
+            return undefined;
+        }
+
+        const vehicle = Vehicle.build(vehicleRaw);
+        return vehicle;
+
+    }
+
+    async inserir(veiculo: Vehicle) {
+        console.log(veiculo);
+        const veiculoId: QueryResult<VehicleDB> = await this.client.query<VehicleDB>(
+            `INSERT INTO vehicles 
+            (quilometragem, cor, placa, modelo, ano)
+             VALUES ($1, $2, $3, $4, $5) returning id, 
+            quilometragem, cor, placa, modelo, ano`,
+            [
+                veiculo.quilometragem,
+                veiculo.cor,
+                veiculo.placa,
+                veiculo.modelo,
+                veiculo.ano,
+            ]);
+        if (!veiculoId?.rows[0]?.id) throw new Error("Falha ao inserir")
+        const veiculoRaw = veiculoId.rows[0]
+        const veiculoCriado = Vehicle.build(veiculoRaw)
+        return veiculoCriado;
     }
 }

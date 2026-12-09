@@ -16,7 +16,7 @@ export default class UserRepository {
             if (!usuarioRaw) {
                 return undefined;
             }
-            const user = new User(usuarioRaw.email, usuarioRaw.senha, usuarioRaw.perfil, usuarioRaw.id);
+            const user = User.build(usuarioRaw);
             return user;
         } catch (error) {
             console.error(error);
@@ -25,11 +25,12 @@ export default class UserRepository {
     }
 
     async inserir(user: User): Promise<User> {
-        const usuarioId: QueryResult<{ id: number }> = await this.client.query<{ id: number }>(
-            'INSERT INTO users (email, senha, perfil) VALUES ($1, $2, $3) returning id',
+        const usuarioId: QueryResult<UsuarioDB> = await this.client.query<UsuarioDB>(
+            'INSERT INTO users (email, senha, perfil) VALUES ($1, $2, $3) returning id, email, senha, perfil',
             [user.email, user.senha, user.perfil]);
         if (!usuarioId?.rows[0]?.id) throw new Error("Falha ao inserir")
-        const usuarioCriado = new User(user.email, user.senha, user.perfil, usuarioId.rows[0].id)
+        const usuarioRaw = usuarioId.rows[0]
+        const usuarioCriado = User.build(usuarioRaw)
         return usuarioCriado;
     }
 }

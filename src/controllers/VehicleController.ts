@@ -3,6 +3,7 @@ import { Response } from "../models/types/Response";
 import { CadastroOutput } from "../models/types/outputs/VehicleOutputs";
 import Format from "../helper/Format";
 import { CadastroRequest } from "../models/types/requests/VehicleRequests";
+import VehicleService from "../services/VehicleService";
 
 export default class VehicleController {
     vehicleService: VehicleService;
@@ -18,7 +19,7 @@ export default class VehicleController {
             modelo: Format.text(request.modelo, "modelo"),
             ano: Format.number(request.ano, "ano"),
         }
-
+        console.log(requestValidado);
         return await this.vehicleService.cadastrar(requestValidado);
     }
 }

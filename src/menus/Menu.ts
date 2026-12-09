@@ -10,9 +10,14 @@ type MenuItem = {
 export default class Menu {
     protected itens: Record<string, MenuItem>;
 
-    constructor(protected prompt: Prompt, itens: Record<string, MenuItem>, readonly label: string) {
+    constructor(
+        protected prompt: Prompt,
+        itens: Record<string, MenuItem>,
+        readonly label: string,
+        private main: boolean = false
+    ) {
         this.itens = {
-            "0": { label: "Sair para o menu principal", action: () => { console.log("Você escolheu sair"); } },
+            "0": { label: main ? "Sair do sistema" : "Voltar para o menu principal", action: () => { console.log("Você escolheu sair"); } },
             ...itens
         }
     }

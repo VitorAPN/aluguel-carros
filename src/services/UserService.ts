@@ -43,7 +43,7 @@ export default class UserService {
                 return { success: false, error: `Usuário com o email ${request.email} já existe` };
             }
         } catch (err) { }
-        const novoUsuario = new User(request.email, request.senha, request.perfil);
+        const novoUsuario = User.build(request);
         const retornoUser = await this.userRepository.inserir(novoUsuario);
         if (!retornoUser.id) throw new Error('Erro ao inserir usuário');
         return {

@@ -10,7 +10,7 @@ export default class VehicleMenu extends Menu {
         const itens = {
             "1": { label: "Cadastrar veículo", action: () => this.cadastrarVeiculo() }
         }
-        super(prompt, itens, "Menu do Usuário");
+        super(prompt, itens, "Menu de Veículos");
         this.vehicleController = new VehicleController(client);
     }
 
@@ -21,6 +21,7 @@ export default class VehicleMenu extends Menu {
         const modelo = this.prompt("Digite o modelo: ");
         const ano = this.prompt("Digite o ano: ");
         const quilometragem = this.prompt("Digite a quilometragem: ")
+        
         const retorno = await this.vehicleController.cadastrar({
             cor,
             placa,

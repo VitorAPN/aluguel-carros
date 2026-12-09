@@ -1,3 +1,12 @@
+type VeiculoObjeto = {
+    quilometragem: number,
+    cor: string,
+    placa: string,
+    modelo: string,
+    ano: number,
+    id?: number
+}
+
 export default class Vehicle {
     _quilometragem: number;
     constructor(
@@ -19,5 +28,26 @@ export default class Vehicle {
 
     get quilometragem(): number {
         return this._quilometragem;
+    }
+
+    static build(veiculo: VeiculoObjeto): Vehicle {
+        const {
+            quilometragem,
+            cor,
+            placa,
+            modelo,
+            ano,
+            id,
+        } = veiculo;
+
+        const vehicle = new Vehicle(
+            quilometragem,
+            cor,
+            placa,
+            modelo,
+            ano,
+            id,
+        );
+        return vehicle;
     }
 }
